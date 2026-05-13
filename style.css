@@ -1,0 +1,530 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@500;700&display=swap');
+
+/* --- Reset & Global --- */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #FFDEE9 0%, #B5FFFC 100%); /* Gradasi ceria */
+    font-family: 'Quicksand', sans-serif;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.app-container {
+    width: 95%;
+    max-width: 900px;
+    padding: 40px 0;
+}
+
+/* --- Header Section --- */
+header {
+    text-align: center;
+    margin-bottom: 30px;
+    background: rgba(255, 255, 255, 0.4);
+    padding: 20px;
+    border-radius: 30px;
+    border: 3px solid #ffcad4;
+    box-shadow: 0 10px 0 #ffcad4; /* Efek sticker border */
+}
+
+h1 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 3rem;
+    margin: 0 0 10px 0;
+    color: #4a4e69;
+    text-shadow: 2px 2px 0 white;
+}
+
+h1 span { color: #ff6b6b; }
+
+p.subtitle {
+    font-size: 1.1rem;
+    color: #6d6875;
+    margin-bottom: 20px;
+}
+
+/* --- Input Group & Mood Selector --- */
+.input-group {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+input {
+    padding: 15px 20px;
+    border: 3px solid #ffd6a5;
+    border-radius: 20px;
+    outline: none;
+    width: 70%;
+    background: white;
+    font-weight: bold;
+}
+
+button.btn-add {
+    background: #4cc9f0;
+    color: white;
+    border: 3px solid #4361ee;
+    padding: 12px 25px;
+    border-radius: 20px;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 5px 0 #4361ee;
+}
+
+button.btn-add:hover { transform: translateY(-3px); box-shadow: 0 8px 0 #4361ee; }
+button.btn-add:active { transform: translateY(2px); box-shadow: 0 3px 0 #4361ee; }
+
+.mood-selector {
+    background: white;
+    padding: 15px;
+    border-radius: 20px;
+    border: 3px solid #9bf6ff;
+}
+
+.mood-selector p { margin: 0 0 10px 0; font-weight: bold; color: #4a4e69; }
+
+.emoji-options {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    font-size: 2rem;
+}
+
+.emoji-options input { display: none; }
+
+.emoji-options label {
+    cursor: pointer;
+    transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    opacity: 0.4;
+}
+
+.emoji-options input:checked + label {
+    opacity: 1;
+    transform: scale(1.4) rotate(-5deg);
+}
+
+/* --- Mood Stats --- */
+.mood-stats {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 30px 0;
+}
+
+.stat-item {
+    background: white;
+    padding: 10px 20px;
+    border-radius: 30px;
+    border: 3px solid transparent; /* default */
+    font-family: 'Fredoka One', cursive;
+    font-size: 1rem;
+    animation: pulse 2s infinite;
+}
+
+/* Variasi warna stat border */
+#stat-happy { border-color: #ffadad; animation-delay: 0s; }
+#stat-tired { border-color: #9bf6ff; animation-delay: 0.5s; }
+#stat-prod { border-color: #ffd6a5; animation-delay: 1s; }
+#stat-sad { border-color: #bdb2ff; animation-delay: 1.5s; }
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+/* --- Grid Catatan --- */
+#notes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 25px;
+    padding: 20px;
+}
+
+.note-card {
+    padding: 25px;
+    border-radius: 25px;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.1); /* Bayangan lembut */
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    animation: stickerPop 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 5px solid rgba(255, 255, 255, 0.5); /* Border stiker putih */
+    transition: transform 0.3s;
+}
+
+.note-card:hover { transform: scale(1.05) rotate(0deg) !important; z-index: 10; }
+
+@keyframes stickerPop {
+    from { transform: scale(0) rotate(15deg); opacity: 0; }
+    to { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+.note-card .mood-display {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+.note-card p { margin: 0; font-weight: 700; color: #333; font-size: 1.1rem; line-height: 1.4; }
+
+.note-card div { display: flex; flex-direction: column; }
+
+.note-date {
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: #fff;
+    background: rgba(0,0,0,0.2);
+    padding: 3px 8px;
+    border-radius: 10px;
+    margin-top: 15px;
+    align-self: flex-start;
+}
+
+.delete-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(255, 255, 255, 0.8);
+    border: 3px solid transparent;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    color: #ff6b6b;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: 0.3s;
+}
+
+/* Tab Navigation */
+.tab-nav {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.tab-link {
+    padding: 10px 20px;
+    border-radius: 20px;
+    border: 3px solid #fff;
+    background: rgba(255, 255, 255, 0.4);
+    cursor: pointer;
+    font-weight: bold;
+    font-family: 'Fredoka One', cursive;
+    transition: 0.3s;
+}
+
+.tab-link.active {
+    background: #4cc9f0;
+    color: white;
+    border-color: #4361ee;
+}
+
+.tab-content { display: none; width: 100%; }
+.tab-content.active { display: block; animation: fadeIn 0.5s; }
+
+/* Gratitude Jar Styling */
+.jar {
+    width: 200px;
+    height: 250px;
+    border: 5px solid white;
+    border-radius: 50px 50px 20px 20px;
+    margin: 30px auto;
+    position: relative;
+    background: rgba(255, 255, 255, 0.2);
+    overflow: hidden;
+    box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.5);
+}
+
+.light-particle {
+    width: 15px;
+    height: 15px;
+    background: #fdffb6;
+    border-radius: 50%;
+    position: absolute;
+    filter: blur(2px);
+    box-shadow: 0 0 10px #fdffb6;
+    animation: drift 3s infinite ease-in-out;
+}
+
+/* Focus Mode Styling */
+.focus-container {
+    text-align: center;
+    background: white;
+    padding: 40px;
+    border-radius: 30px;
+    border: 5px solid #9bf6ff;
+}
+
+.timer-display {
+    font-family: 'Fredoka One', cursive;
+    font-size: 5rem;
+    color: #4a4e69;
+    margin: 20px 0;
+    text-shadow: 4px 4px 0px #9bf6ff;
+}
+
+.ambient-section {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 2px dashed #9bf6ff;
+}
+
+.ambient-btns {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.ambient-btns button {
+    background: white;
+    border: 2px solid #bdb2ff;
+    border-radius: 15px;
+    padding: 8px 15px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.ambient-btns button:hover {
+    background: #bdb2ff;
+    color: white;
+}
+
+/* Update khusus Stress Relief Section */
+.stress-relief-section {
+    background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%); /* Gradasi latar belakang halus */
+    border: 3px dashed #bdb2ff; /* Border putus-putus khas */
+    padding: 35px !important; /* Spasi dalam lebih luas */
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Konten ke tengah */
+    text-align: center;
+    border-radius: 30px; /* Sudut membulat */
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05); /* Bayangan lembut */
+}
+
+/* Judul dengan efek stiker */
+.stress-relief-section h3 {
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-family: 'Fredoka One', cursive; /* Font playful */
+    color: #bdb2ff; /* Warna ungu pastel */
+    text-shadow: 2px 2px 0 white; /* Efek stiker putih */
+    background: rgba(255, 255, 255, 0.6); /* Background tipis putih */
+    padding: 5px 15px; /* Spasi dalam judul */
+    border-radius: 15px; /* Sudut membulat judul */
+    border: 2px solid white; /* Border stiker putih */
+}
+
+.stress-relief-section p {
+    margin-bottom: 25px;
+    font-size: 1.1rem; /* Ukuran font lebih besar */
+    opacity: 0.8; /* Efek transparansi */
+    line-height: 1.6; /* Spasi antar baris */
+    color: #5a547a; /* Warna teks gelap lembut */
+}
+
+/* Kotak tips dengan gradasi */
+.tip-box {
+    width: 100%;
+    min-height: 140px; /* Lebih tinggi sedikit */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px; /* Spasi dalam lebih luas */
+    margin-bottom: 30px; /* Jarak ke tombol */
+    background: linear-gradient(to right, #ffecd2 0%, #fcb69f 100%); /* Gradasi candy pastel */
+    border-radius: 25px; /* Sudut membulat */
+    border: 1px solid #ffcad4; /* Border tipis */
+    box-shadow: inset 0 0 15px rgba(255, 255, 255, 0.6); /* Efek cahaya dalam */
+}
+
+#stress-tip {
+    font-weight: 700;
+    color: #6d6875; /* Warna teks gelap lembut */
+    font-style: italic;
+    font-size: 1.2rem; /* Ukuran font tips lebih besar */
+    line-height: 1.5; /* Spasi antar baris tips */
+}
+
+/* Tombol ke tengah dengan desain modern */
+.btn-export-stress {
+    width: auto !important;
+    min-width: 220px;
+    background: #bdb2ff !important;
+    color: white;
+    font-family: 'Fredoka One', cursive; /* Font playful */
+    font-size: 1.2rem; /* Ukuran font tombol lebih besar */
+    padding: 15px 30px !important; /* Spasi dalam tombol lebih luas */
+    border-radius: 30px !important; /* Sudut membulat sempurna */
+    border: 3px solid #9d8df1 !important; /* Border stiker shadow */
+    box-shadow: 0 6px 0 #9d8df1 !important; /* Efek stiker shadow */
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.btn-export-stress:hover {
+    transform: translateY(-3px); /* Efek melayang */
+    box-shadow: 0 9px 0 #9d8df1 !important; /* Efek shadow hover */
+}
+
+.btn-export-stress:active {
+    transform: translateY(2px); /* Efek ditekan */
+    box-shadow: 0 3px 0 #9d8df1 !important; /* Efek shadow ditekan */
+}
+
+/* Water Tracker Styling */
+.water-container {
+    text-align: center;
+    border: 3px solid #bde0fe;
+}
+
+.progress-container {
+    width: 100%;
+    height: 40px;
+    background: #f0f0f0;
+    border-radius: 20px;
+    margin: 20px 0;
+    overflow: hidden;
+    border: 2px solid #bde0fe;
+}
+
+.progress-bar {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #4cc9f0, #4361ee);
+    color: white;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: width 0.5s ease-in-out;
+}
+
+.water-controls {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.glass-btn {
+    font-size: 0.9rem !important;
+    padding: 10px 15px !important;
+}
+
+.quest-container {
+    padding: 35px !important;
+    border: 3px dashed #ffd6a5;
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 30px;
+    text-align: center;
+}
+
+.quest-container h2 {
+    font-family: 'Fredoka One', cursive;
+    color: #ff9248;
+    text-shadow: 2px 2px 0 white;
+    margin-bottom: 5px;
+}
+
+/* --- Quest List Styling --- */
+.quest-list {
+    margin: 30px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 15px; /* Kasih jarak antar list */
+}
+
+.quest-item {
+    background: white;
+    padding: 18px 25px;
+    border-radius: 20px;
+    border: 3px solid #ffd6a5;
+    box-shadow: 0 6px 0 #ffd6a5; /* Efek stiker/tombol */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.quest-item:hover {
+    transform: scale(1.02);
+}
+
+.quest-item span {
+    font-weight: 700;
+    color: #5a547a;
+    font-size: 1.1rem;
+    text-transform: capitalize;
+}
+
+/* Style untuk Quest yang sudah selesai */
+.quest-item.completed {
+    background: #f8f8f8;
+    border-color: #ddd;
+    box-shadow: 0 4px 0 #ddd;
+    opacity: 0.7;
+}
+
+.quest-item.completed span {
+    text-decoration: line-through;
+    color: #aaa;
+}
+
+/* --- XP Bar Upgrade --- */
+.xp-bar-container {
+    background: white;
+    padding: 20px;
+    border-radius: 25px;
+    border: 2px solid #ffd6a5;
+    margin-top: 30px;
+}
+
+.xp-label {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'Fredoka One', cursive;
+    color: #ff9248;
+    margin-bottom: 10px;
+}
+
+.xp-progress {
+    height: 25px;
+    background: #f0f0f0;
+    border-radius: 15px;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.xp-fill {
+    background: linear-gradient(90deg, #ffd6a5, #ff9248);
+    border-radius: 15px;
+    box-shadow: 0 0 10px rgba(255, 146, 72, 0.5);
+}
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes drift {
+    0%, 100% { transform: translateY(0) translateX(0); }
+    50% { transform: translateY(-10px) translateX(5px); }
+}
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.delete-btn:hover { background: #ff4d4d; color: white; transform: rotate(90deg); }

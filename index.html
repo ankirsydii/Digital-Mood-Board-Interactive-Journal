@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rainbow Notes 🌈 (Sticker Edition)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Rainbow <span>Notes</span></h1>
+            <p class="subtitle">Tulis apa pun yang ada di pikiranmu hari ini!</p>
+            
+            <div class="input-group">
+                <input type="text" id="note-input" placeholder="Ketik sesuatu...">
+                <button class="btn-add" onclick="addNote()">Tambah ✨</button>
+            </div>
+
+            <div class="mood-selector">
+                <p>Gimana perasaanmu hari ini? </p>
+                <div class="emoji-options">
+                    <input type="radio" name="mood" value="😊" id="happy" checked> <label for="happy">😊</label>
+                    <input type="radio" name="mood" value="😴" id="tired"> <label for="tired">😴</label>
+                    <input type="radio" name="mood" value="🔥" id="prod"> <label for="prod">🔥</label>
+                    <input type="radio" name="mood" value="☁️" id="sad"> <label for="sad">☁️</label>
+                </div>
+            </div>
+        </header>
+
+        <div class="mood-stats">
+            <div class="stat-item" id="stat-happy">😊 <span id="count-happy">0</span></div>
+            <div class="stat-item" id="stat-tired">😴 <span id="count-tired">0</span></div>
+            <div class="stat-item" id="stat-prod">🔥 <span id="count-prod">0</span></div>
+            <div class="stat-item" id="stat-sad">☁️ <span id="count-sad">0</span></div>
+        </div>
+
+        <main id="notes-grid">
+            </main>
+
+    <nav class="tab-nav">
+    <button onclick="openTab('notes-page')" class="tab-link active">📝 Notes</button>
+    <button onclick="openTab('gratitude-page')" class="tab-link">✨ Gratitude</button>
+    <button onclick="openTab('focus-page')" class="tab-link">⏳ Focus</button> 
+    <button onclick="openTab('water-page')" class="tab-link">💧 Water</button>
+    <button onclick="openTab('quest-page')" class="tab-link">⚔️ Quests</button>
+</nav>
+
+<div id="notes-page" class="tab-content active">
+    </div>
+
+<div id="gratitude-page" class="tab-content">
+    <div class="card jar-container">
+        <h2>✨ Gratitude Jar</h2>
+        <p>Tulis satu hal kecil yang bikin kamu bersyukur hari ini.</p>
+        <div class="input-group">
+            <input type="text" id="gratitude-input" placeholder="Hari ini aku bersyukur karena...">
+            <button class="btn-add" onclick="addGratitude()">Kirim ✨</button>
+        </div>
+        <div id="jar" class="jar">
+            </div>
+    </div>
+    </div>
+
+
+<div id="focus-page" class="tab-content">
+    <div class="card focus-container">
+        <h2>⏳ Focus Session</h2>
+        <div class="timer-display" id="timer">25:00</div>
+        <div class="input-group">
+            <button class="btn-add" id="start-btn" onclick="toggleTimer()">Mulai Fokus 🚀</button>
+            <button class="btn-add" style="background: #ffadad; border-color: #ff6b6b;" onclick="resetTimer()">Reset</button>
+        </div>
+        
+        <div class="ambient-section">
+            <p>Pilih Suasana: 🎧</p>
+            <div class="ambient-btns">
+                <button onclick="playAmbient('rain')">🌧️ Hujan</button>
+                <button onclick="playAmbient('cafe')">☕ Kafe</button>
+                <button onclick="playAmbient('off')">🔇 Off</button>
+            </div>
+        </div>
+
+        <div class="card stress-relief-section">
+    <h3>🧘 Stress Relief Corner</h3>
+    <p>Lagi pusing ngoding atau ngerjain tugas? Klik tombol di bawah!</p>
+    <div id="tip-container" class="tip-box">
+        <p id="stress-tip">Klik tombol untuk tips rileks ✨</p>
+    </div>
+    <button class="btn-add" style="background: #bdb2ff; border-color: #a0c4ff;" onclick="getStressTip()">Ambil Tips ✨</button>
+</div>
+    </div>
+</div>
+
+<div id="water-page" class="tab-content">
+    <div class="card water-container">
+        <h2>💧 Drink Water Tracker</h2>
+        <p>Target hari ini: 2000ml (8 Gelas)</p>
+        
+        <div class="progress-container">
+            <div id="water-progress" class="progress-bar">0%</div>
+        </div>
+        
+        <div class="water-controls">
+            <button class="btn-add glass-btn" onclick="addWater(250)">+250ml 🥛</button>
+            <button class="btn-add glass-btn" style="background: #ffadad; border-color: #ff6b6b;" onclick="resetWater()">Reset 🔄</button>
+        </div>
+        <p id="water-status">Ayo minum gelas pertama kamu! ✨</p>
+    </div>
+</div>
+
+<div id="quest-page" class="tab-content">
+    <div class="card quest-container">
+        <h2>⚔️ Daily Quests</h2>
+        <p>Selesaikan tugasmu dan kumpulkan XP!</p>
+        
+        <div class="input-group">
+            <input type="text" id="quest-input" placeholder="Tambah quest baru (misal: Revisi Bab 1)...">
+            <button class="btn-add" onclick="addQuest()">Tambah 🛡️</button>
+        </div>
+        
+        <ul id="quest-list" class="quest-list">
+            <!-- Daftar tugas muncul di sini -->
+        </ul>
+
+        <div class="xp-bar-container">
+    <div class="xp-label">
+        <span>Level Progress</span>
+        <!-- Pastikan ID ini ada -->
+        <span id="xp-text">0/100 XP</span> 
+    </div>
+    <div class="xp-progress">
+        <!-- Pastikan ID ini ada -->
+        <div id="xp-fill" class="xp-fill" style="width: 0%"></div>
+    </div>
+</div>
+    </div>
+</div>
+    <script src="script.js"></script>
+</body>
+</html>
